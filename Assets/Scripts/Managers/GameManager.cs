@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Shibala
 {
@@ -14,6 +15,10 @@ namespace Shibala
             GameEnd,
             LevelStart,
             LevelEnd,
+            PlayerTurnStart,
+            PlayerTurnEnd,
+            HostTurnStart,
+            HostTurnEnd,
             GamePaused
             
         }
@@ -21,13 +26,19 @@ namespace Shibala
 
         [Header("Camera")]
         [SerializeField] Camera playerCamera = null;
+        [SerializeField] Camera tableCamera = null;
 
-        // [Header("UI panels")]
-        // [SerializeField] UIManager uIManager;
+        [Header("UI panels")]
+        [SerializeField] GameObject uIPanel;
+        [SerializeField] UIManager uIManager;
         
         [Header("Level managers")]
         public List<LevelManager> levels = new List<LevelManager>();
         public LevelManager currentLevel;
+
+        [Header("Dice objects")]
+        [SerializeField] GameObject[] playerDice;
+        [SerializeField] GameObject[] hostDice;
 
         public static GameManager instance = null;
 
@@ -88,6 +99,18 @@ namespace Shibala
                 case GameState.LevelEnd:
                     OnLevelEnd();
                     break;
+                case GameState.PlayerTurnStart:
+                    OnPlayerTurnStart();
+                    break;
+                case GameState.PlayerTurnEnd:
+                    OnPlayerTurnEnd();
+                    break;
+                case GameState.HostTurnStart:
+                    OnHostTurnStart();
+                    break;
+                case GameState.HostTurnEnd:
+                    OnHostTurnEnd();
+                    break;
                 case GameState.GamePaused:
                     OnGamePaused();
                     break;
@@ -98,7 +121,6 @@ namespace Shibala
         void OnGameIntro()
         {
           Debug.Log("GameState: Game Intro");   
-
         }
         
         void OnGameStart()
@@ -116,21 +138,60 @@ namespace Shibala
         void OnGameOver()
         {
             Debug.Log("GameState: Game over");
+            //show game over screen
         }
 
         void OnGameEnd()
         {
             Debug.Log("GameState: Game end");
+            //show game end screen
         }
 
         void OnLevelStart()
         {
             Debug.Log("GameState: Level start");
+            tableCamera.enabled = true;
+            //change player input actions
         }
 
         void OnLevelEnd()
         {
             Debug.Log("GameState: Level end");
+            DiceManager.instance.ResetDiceRolls();
+            ChangeGameState(GameState.GamePlaying);
+
+        }
+         void OnPlayerTurnStart()
+        {
+            Debug.Log("GameState: Player turn start");
+            foreach(GameObject dice in playerDice)
+            {
+                dice.SetActive(true);
+            }
+        }
+        void OnPlayerTurnEnd()
+        {
+            Debug.Log("GameState: Player turn end");
+            foreach(GameObject dice in playerDice)
+            {
+                dice.SetActive(false);
+            }
+        }
+        void OnHostTurnStart()
+        {
+            Debug.Log("GameState: Host turn start");
+            foreach(GameObject dice in hostDice)
+            {
+                dice.SetActive(true);
+            }
+        }
+        void OnHostTurnEnd()
+        {
+            Debug.Log("GameState: Host turn end");
+            foreach(GameObject dice in hostDice)
+            {
+                dice.SetActive(false);
+            }
         }
 
         void OnGamePaused()

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7702811815922978319}
   - component: {fileID: 5955715142253823508}
   - component: {fileID: 4089271320378119864}
+  - component: {fileID: 6685114526745830491}
   m_Layer: 0
   m_Name: Dice
   m_TagString: Untagged
@@ -65,7 +66,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 0
+    m_SubmeshIndex: 2
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -82,7 +83,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 0
+    m_SubmeshIndex: 3
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -99,7 +100,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 0
+    m_SubmeshIndex: 4
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -116,7 +117,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 0
+    m_SubmeshIndex: 1
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -150,7 +151,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 0
+    m_SubmeshIndex: 5
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -250,7 +251,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 23
+  m_VersionIndex: 581
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -305,7 +306,12 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 512d9623074434e8d820986fd2c3a87e, type: 2}
+  - {fileID: 2100000, guid: 7448b48cb55ad4fbab399770c31dcaa1, type: 2}
+  - {fileID: 2100000, guid: d08e386f1aed64c3fb17a8c37b377aa1, type: 2}
+  - {fileID: 2100000, guid: 74979376e43eb4f5c9629b32b3c7fb70, type: 2}
+  - {fileID: 2100000, guid: 2ff197318395e4810882cdd1c283ba59, type: 2}
+  - {fileID: 2100000, guid: a8e94c532086b4f39991791b5fe2f49f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -318,7 +324,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
@@ -344,7 +350,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5776232938753468222}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 18594fcc6998a4c7f878cc1205150d0d, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -397,3 +403,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc05c4f64fe1c4cfe81fb99941502e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.Dice
+  rigidbody: {fileID: 0}
+  rolledValue: 0
+--- !u!114 &6685114526745830491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5776232938753468222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 312ab1c75809a457689c5ea964f145de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.DiceBehavior
+  moveDirection: {x: 0, y: 0, z: 0}
+  speed: 2
