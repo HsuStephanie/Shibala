@@ -7,10 +7,12 @@ namespace Shibala
     public class PlayerInput : MonoBehaviour
     {
         public static PlayerInput instance { get; set; }
-        public float horizontalInput { get; private set; }
-        public float verticalInput { get; private set; }
-        public float mouseX { get; private set; }
-        public float mouseY { get; private set; }
+        //Move inputs
+        public float horizontalInputWASD { get; private set; }
+        public float verticalInputWASD { get; private set; }
+        //Look inputs
+        public float horizontalInputArrows { get; private set; }
+        public float verticalInputArrows { get; private set; }
 
         public bool activatePressed { get; private set; }
 
@@ -69,11 +71,11 @@ namespace Shibala
             Vector2 move = moveAction.action.ReadValue<Vector2>();
             Vector2 look = lookAction.action.ReadValue<Vector2>();
 
-            horizontalInput = move.x;
-            verticalInput = move.y;
+            horizontalInputWASD = move.x;
+            verticalInputWASD = move.y;
 
-            mouseX = look.x;
-            mouseY = look.y;
+            horizontalInputArrows = look.x;
+            verticalInputArrows = look.y;
 
             activatePressed|= activateAction.action.WasPressedThisFrame();
         }
@@ -83,10 +85,9 @@ namespace Shibala
             if (!clear)
             return;
 
-            horizontalInput = 0;
-            verticalInput = 0;
-            mouseX = 0;
-            mouseY = 0;
+            horizontalInputWASD = 0;
+            verticalInputWASD = 0;
+        
 
             activatePressed = false;
             pausePressed = false;

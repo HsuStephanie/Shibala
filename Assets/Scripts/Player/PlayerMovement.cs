@@ -25,7 +25,7 @@ namespace Shibala
         private void MovePlayer()
         {
         //    Debug.Log($"v={_playerInput.verticalInput} h={_playerInput.horizontalInput}");
-            Vector3 move = transform.forward * _playerInput.verticalInput + transform.right * _playerInput.horizontalInput;
+            Vector3 move = transform.forward * _playerInput.verticalInputWASD + transform.right * _playerInput.horizontalInputWASD;
             _characterController.Move(move * moveSpeed * Time.deltaTime);
             
         }

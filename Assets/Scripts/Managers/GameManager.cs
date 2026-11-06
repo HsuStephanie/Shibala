@@ -26,7 +26,7 @@ namespace Shibala
 
         [Header("Camera")]
         [SerializeField] Camera playerCamera = null;
-        [SerializeField] Camera tableCamera = null;
+        // [SerializeField] Camera tableCamera = null;
 
         [Header("UI panels")]
         [SerializeField] GameObject uIPanel;
@@ -132,7 +132,7 @@ namespace Shibala
         {
             Debug.Log("GameState: Game playing");
             Time.timeScale = 1f;
-            playerCamera.enabled = true;
+            playerCamera.gameObject.SetActive(true);
         }
 
         void OnGameOver()
@@ -150,8 +150,7 @@ namespace Shibala
         void OnLevelStart()
         {
             Debug.Log("GameState: Level start");
-            tableCamera.enabled = true;
-            //change player input actions
+            currentLevel.LevelStart();
         }
 
         void OnLevelEnd()
