@@ -8,13 +8,34 @@ namespace Shibala
        [SerializeField] UnityEvent OnLevelStart;
        [SerializeField] UnityEvent OnLevelEnd;
 
-       public void LevelStart()
+       //bool
+       public bool isLevelStarted;
+
+        public static LevelManager instance;
+
+        void Awake()
+        {
+            if (instance != null)
+            {
+                Destroy(gameObject);
+            }
+            instance = this;
+        }
+        void Start()
+        {
+         isLevelStarted = false;
+        }
+
+        public void LevelStart()
         {
             OnLevelStart?.Invoke();
+            isLevelStarted = true;
+            
         }
         public void LevelEnd()
         {
             OnLevelEnd?.Invoke();
+            isLevelStarted = false;
         }
     }
 }

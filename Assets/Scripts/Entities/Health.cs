@@ -5,10 +5,17 @@ namespace Shibala
 {
     public class Health : MonoBehaviour
     {
-        [SerializeField] float currentHealth;
+        public int currentHealth {get; private set;}
+        
         public event Action<float> OnHealthChanged;
         public event Action OnDeath;
         
+        int maxHealth = 5;
+
+        void Awake()
+        {
+            currentHealth = maxHealth;
+        }
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -19,9 +26,9 @@ namespace Shibala
             }
         }
 
-
-        public void TakeDamage(float amount)
+        public void TakeDamage(int amount = 1)
         {
+            Debug.Log("Player took damage");
             currentHealth -= amount;
             OnHealthChanged?.Invoke(currentHealth);
             if (currentHealth <= 0f)
@@ -30,7 +37,7 @@ namespace Shibala
             }
           
         }
-        public void Heal (float amount)
+        public void Heal (int amount = 1)
         {
             currentHealth += amount;
             OnHealthChanged?.Invoke(currentHealth);
@@ -40,7 +47,7 @@ namespace Shibala
         public void Die()
         {
             OnDeath?.Invoke();
-             Debug.Log("Player died!");
+            Debug.Log("Player died!");
         }
 
     }

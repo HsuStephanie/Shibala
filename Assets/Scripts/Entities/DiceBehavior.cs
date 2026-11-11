@@ -7,34 +7,36 @@ namespace Shibala
     {
         [SerializeField] Vector3 moveDirection;
         [SerializeField] float speed;
+        [SerializeField] Transform aimPoint;
+
         Rigidbody _rigidBody;
-        bool _stopMoving;
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+
+
+        void Awake()
         {
             _rigidBody = GetComponent<Rigidbody>();
 
         }
 
-        // Update is called once per frame
-        void Update()
+
+        void AddForceToDice()
         {
-            if (!_stopMoving)
-            {
-                moveDirection = _rigidBody.position * speed * Time.deltaTime;
-                _rigidBody.AddForce(moveDirection);
-            }
+            Vector3 relativePos = aimPoint.position - gameObject.transform.position;
+            _rigidBody.AddForce(speed * relativePos);
 
         }
 
-        void OnCollisionEnter(Collision other)
+        void OnEnable()
         {
-            if (other.gameObject.CompareTag("Table"))
-            {
-                _stopMoving = true;
-            }
+            ResetPosition();
+            AddForceToDice();
         }
 
+        void ResetPosition()
+        {
+            gameObject.transform.position = transform.parent.position;
+            gameObject.transform.rotation = transform.parent.rotation;
+        }
 
     }
 }

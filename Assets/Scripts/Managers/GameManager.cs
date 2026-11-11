@@ -29,29 +29,23 @@ namespace Shibala
         // [SerializeField] Camera tableCamera = null;
 
         [Header("UI panels")]
-        [SerializeField] GameObject uIPanel;
-        [SerializeField] UIManager uIManager;
+        [SerializeField] GameObject tableUICanvas;
+        [SerializeField] GameObject hostUICanvas;
+        [SerializeField] GameObject mainUICanvas;
         
-        [Header("Level managers")]
-        public List<LevelManager> levels = new List<LevelManager>();
+        [Header("Level manager")]
         public LevelManager currentLevel;
-
-        [Header("Dice objects")]
-        [SerializeField] GameObject[] playerDice;
-        [SerializeField] GameObject[] hostDice;
 
         public static GameManager instance = null;
 
         void Awake()
         {
-            if (instance == null)
-            {
-                instance = this;
-            }
-            else if (instance != null)
+             if (instance != null)
             {
                 Destroy(gameObject);
+                return;
             }
+            instance =this;
         }
         void Start()
         {
@@ -151,6 +145,9 @@ namespace Shibala
         {
             Debug.Log("GameState: Level start");
             currentLevel.LevelStart();
+            hostUICanvas.SetActive(false);
+            tableUICanvas.SetActive(true);
+
         }
 
         void OnLevelEnd()
@@ -158,45 +155,48 @@ namespace Shibala
             Debug.Log("GameState: Level end");
             DiceManager.instance.ResetDiceRolls();
             ChangeGameState(GameState.GamePlaying);
+             hostUICanvas.SetActive(true);
+            tableUICanvas.SetActive(false);
 
         }
-         void OnPlayerTurnStart()
+        void OnPlayerTurnStart()
         {
             Debug.Log("GameState: Player turn start");
-            foreach(GameObject dice in playerDice)
-            {
-                dice.SetActive(true);
-            }
+            DiceManager.instance.ResetDiceRolls();
+            UIManager.instance.rollButton.gameObject.SetActive(true);
+
+          
         }
         void OnPlayerTurnEnd()
         {
             Debug.Log("GameState: Player turn end");
-            foreach(GameObject dice in playerDice)
-            {
-                dice.SetActive(false);
-            }
+            UIManager.instance.rollButton.gameObject.SetActive(false);
+            UIManager.instance.UpdatePlayerScoreDisplay();
+
+            
         }
         void OnHostTurnStart()
         {
             Debug.Log("GameState: Host turn start");
-            foreach(GameObject dice in hostDice)
-            {
-                dice.SetActive(true);
-            }
+            //roll for host
+           
         }
         void OnHostTurnEnd()
         {
             Debug.Log("GameState: Host turn end");
-            foreach(GameObject dice in hostDice)
-            {
-                dice.SetActive(false);
-            }
+            UIManager.instance.UpdateHostScoreDisplay();
         }
 
         void OnGamePaused()
         {
             Debug.Log("GameState: Game Paused");
             Time.timeScale = 0f;
+        }
+
+        public void PauseGameButtonPressed()
+        {
+            UIManager.instance.ShowGamePaused();
+
         }
 
     }

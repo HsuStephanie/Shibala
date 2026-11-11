@@ -17,7 +17,8 @@ namespace Shibala
             }
         }
 
-        private DiceFace[] diceFaces;
+        DiceFace[] diceFaces;
+        
 
         void Start()
         {

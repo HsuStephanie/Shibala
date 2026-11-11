@@ -66,7 +66,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 2
+    m_SubmeshIndex: 0
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -83,7 +83,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 3
+    m_SubmeshIndex: 0
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -100,7 +100,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 4
+    m_SubmeshIndex: 0
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -117,7 +117,7 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 1
+    m_SubmeshIndex: 0
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
@@ -151,69 +151,65 @@ MonoBehaviour:
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
-    m_SubmeshIndex: 5
+    m_SubmeshIndex: 0
     m_ManualUV: 0
     elementGroup: -1
     m_TextureGroup: -1
   m_SharedVertices:
-  - m_Vertices: 000000000d00000016000000
-  - m_Vertices: 010000000400000017000000
-  - m_Vertices: 020000000f00000010000000
-  - m_Vertices: 030000000600000011000000
-  - m_Vertices: 050000000800000015000000
-  - m_Vertices: 070000000a00000013000000
-  - m_Vertices: 090000000c00000014000000
-  - m_Vertices: 0b0000000e00000012000000
+  - m_Vertices: 00000000090000000c000000000000000000000000000000
+  - m_Vertices: 020000000300000005000000000000000000000000000000
+  - m_Vertices: 050000000b0000000e000000000000000000000000000000
+  - m_Vertices: 090000000b00000007000000000000000000000000000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -0.5, y: -0.5, z: 0.5}
-  - {x: 0.5, y: -0.5, z: 0.5}
-  - {x: -0.5, y: 0.5, z: 0.5}
-  - {x: 0.5, y: 0.5, z: 0.5}
-  - {x: 0.5, y: -0.5, z: 0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 0.5, z: 0.5}
-  - {x: 0.5, y: 0.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 0.5, z: -0.5}
-  - {x: -0.5, y: 0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 0.5}
-  - {x: -0.5, y: 0.5, z: -0.5}
-  - {x: -0.5, y: 0.5, z: 0.5}
-  - {x: -0.5, y: 0.5, z: 0.5}
-  - {x: 0.5, y: 0.5, z: 0.5}
-  - {x: -0.5, y: 0.5, z: -0.5}
-  - {x: 0.5, y: 0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 0.5}
-  - {x: 0.5, y: -0.5, z: 0.5}
+  - {x: -0.025, y: -0.025, z: 0.025}
+  - {x: 0.025, y: -0.025, z: 0.025}
+  - {x: -0.025, y: 0.025, z: 0.025}
+  - {x: 0.025, y: 0.025, z: 0.025}
+  - {x: 0.025, y: -0.025, z: 0.025}
+  - {x: 0.025, y: -0.025, z: -0.025}
+  - {x: 0.025, y: 0.025, z: 0.025}
+  - {x: 0.025, y: 0.025, z: -0.025}
+  - {x: 0.025, y: -0.025, z: -0.025}
+  - {x: -0.025, y: -0.025, z: -0.025}
+  - {x: 0.025, y: 0.025, z: -0.025}
+  - {x: -0.025, y: 0.025, z: -0.025}
+  - {x: -0.025, y: -0.025, z: -0.025}
+  - {x: -0.025, y: -0.025, z: 0.025}
+  - {x: -0.025, y: 0.025, z: -0.025}
+  - {x: -0.025, y: 0.025, z: 0.025}
+  - {x: -0.025, y: 0.025, z: 0.025}
+  - {x: 0.025, y: 0.025, z: 0.025}
+  - {x: -0.025, y: 0.025, z: -0.025}
+  - {x: 0.025, y: 0.025, z: -0.025}
+  - {x: -0.025, y: -0.025, z: -0.025}
+  - {x: 0.025, y: -0.025, z: -0.025}
+  - {x: -0.025, y: -0.025, z: 0.025}
+  - {x: 0.025, y: -0.025, z: 0.025}
   m_Textures0:
-  - {x: 1, y: 0}
-  - {x: 0, y: 0}
-  - {x: 1, y: 1}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 0}
-  - {x: 0, y: 0}
-  - {x: 1, y: 1}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 0}
-  - {x: 0, y: 0}
-  - {x: 1, y: 1}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 0}
-  - {x: 0, y: 0}
-  - {x: 1, y: 1}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 1}
-  - {x: 0, y: 0}
-  - {x: 1, y: 0}
-  - {x: 1, y: 0}
-  - {x: 0, y: 0}
-  - {x: 1, y: 1}
+  - {x: 0.05, y: 1}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0.05, y: 0.95000005}
+  - {x: 0, y: 0.95000005}
+  - {x: 0.05, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -251,7 +247,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 581
+  m_VersionIndex: 830
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -271,8 +267,8 @@ MonoBehaviour:
   m_Shape:
     rid: 1923144875659756237
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 23
-  m_Size: {x: 1, y: 1, z: 1}
+  m_UnmodifiedMeshVersion: 815
+  m_Size: {x: 0.05, y: 0.05, z: 0.05}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
@@ -307,11 +303,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 512d9623074434e8d820986fd2c3a87e, type: 2}
-  - {fileID: 2100000, guid: 7448b48cb55ad4fbab399770c31dcaa1, type: 2}
-  - {fileID: 2100000, guid: d08e386f1aed64c3fb17a8c37b377aa1, type: 2}
-  - {fileID: 2100000, guid: 74979376e43eb4f5c9629b32b3c7fb70, type: 2}
-  - {fileID: 2100000, guid: 2ff197318395e4810882cdd1c283ba59, type: 2}
-  - {fileID: 2100000, guid: a8e94c532086b4f39991791b5fe2f49f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -362,7 +353,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.05, y: 0.05, z: 0.05}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &5955715142253823508
 Rigidbody:
@@ -374,7 +365,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0.06
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -403,7 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc05c4f64fe1c4cfe81fb99941502e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.Dice
-  rigidbody: {fileID: 0}
+  rigidbody: {fileID: 5955715142253823508}
   rolledValue: 0
 --- !u!114 &6685114526745830491
 MonoBehaviour:
@@ -418,4 +409,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.DiceBehavior
   moveDirection: {x: 0, y: 0, z: 0}
-  speed: 2
+  speed: 10
+  spawnPoint: {fileID: 0}
