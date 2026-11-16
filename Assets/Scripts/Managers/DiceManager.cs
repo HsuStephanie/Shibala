@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Shibala
 {
@@ -22,59 +23,66 @@ namespace Shibala
             public int score;
         }
 
+        [SerializeField] Button rollButton;
 
-
-        [SerializeField] Dice[] playerDiceRolls;
-        [SerializeField] List<int> playerDiceScores = new List<int>();
-        [SerializeField] Dice[] hostDiceRolls;
-        [SerializeField] List<int> hostDiceScores = new List<int>();
+        public Dice[] playerDiceRolls;
+        public List<int> playerDiceScores = new List<int>();
+        public Dice[] hostDiceRolls;
+        public List<int> hostDiceScores = new List<int>();
 
         [Header("Calculated Scores")]
         public int playerScore;
         public int hostScore;
 
-        [SerializeField] int totalRounds = 9;
-        [SerializeField] int currentRound;
+        
+
+        int _totalRounds = 10;
+        public int currentRound;
 
         public static DiceManager instance;
 
-        //Player health
+        [Header("Other scripts")]
         [SerializeField] Health playerHealth;
+        [SerializeField] DiceImages diceImages;
 
         //bools
-        public bool isHostTurn;
-        public bool waitingForRoll;
+        bool _isHostTurn;
+        bool _waitingForRoll;
+        float _rollStartTime;
 
         void Awake()
         {
-             if (instance != null)
+            if (instance != null)
             {
                 Destroy(gameObject);
                 return;
             }
-            instance =this;
+            instance = this;
         }
         void Start()
         {
-            isHostTurn = false;
-            waitingForRoll = false;
+            _isHostTurn = false;
+            _waitingForRoll = false;
             playerScore = 0;
             hostScore = 0;
-            currentRound = 0;
+            currentRound = 1;
 
         }
 
         void Update()
         {
-            if (!LevelManager.instance.isLevelStarted || !waitingForRoll)
+            if (!LevelManager.instance.isLevelStarted || !_waitingForRoll)
                 return;
+            if (Time.time < _rollStartTime + 1f) return; //dice start at rest
 
-            Dice[] current = isHostTurn ? hostDiceRolls : playerDiceRolls; //adds to dice[array] depending on if it's the host or player's turn
+            Dice[] current = _isHostTurn ? hostDiceRolls : playerDiceRolls; //adds to private dice[array] depending on if it's the host or player's turn
             if (!AllAtRest(current)) return;
+
+            _waitingForRoll = false; //resolve only once per roll
 
             List<int> values = current.Select(d => d.GetUpwardFace()).ToList();
 
-            if (isHostTurn) ResolveHostRoll(values);
+            if (_isHostTurn) ResolveHostRoll(values);
             else ResolvePlayerRoll(values);
 
             //update displays
@@ -95,32 +103,41 @@ namespace Shibala
             Debug.Log("Dice scores reset");
             playerDiceScores.Clear();
             hostDiceScores.Clear();
-            isHostTurn = false;
-            waitingForRoll = false;
+            _isHostTurn = false;
+            _waitingForRoll = false;
+            playerScore = 0;
+            hostScore = 0;
 
         }
 
         public void ThrowDice()
         {
-            waitingForRoll = true;
-            foreach(Dice dice in playerDiceRolls)
+            ResetDiceRolls();
+           
+            _waitingForRoll = true;
+            _rollStartTime = Time.time;
+            foreach (Dice dice in playerDiceRolls)
             {
                 dice.gameObject.SetActive(true);
-                
+
             }
+            rollButton.gameObject.SetActive(false);
             StartCoroutine(DeactivateDice(playerDiceRolls));
+            
         }
         public void ThrowHostDice()
         {
-            foreach(Dice dice in hostDiceRolls)
+            _waitingForRoll = true;
+            _rollStartTime = Time.time;
+            foreach (Dice dice in hostDiceRolls)
             {
                 dice.gameObject.SetActive(true);
             }
             StartCoroutine(DeactivateDice(hostDiceRolls));
         }
 
-      
-         public static RollResult EvaluateRoll(IList<int> dice)
+
+        public static RollResult EvaluateRoll(IList<int> dice)
         {
             // Group by value: biggest groups first, then higher value first
             var groups = dice.GroupBy(d => d)
@@ -148,12 +165,14 @@ namespace Shibala
         void ResolvePlayerRoll(List<int> values)
         {
             playerDiceScores = values;
+            diceImages.PlayerTurn();
             RollResult result = EvaluateRoll(values);
 
             switch (result.type)
             {
                 case RollType.NoMatch:
                     Debug.Log("Player: no match, reroll");
+                    rollButton.gameObject.SetActive(true);
                     break;
 
                 case RollType.FourofAKind:
@@ -164,14 +183,16 @@ namespace Shibala
                 default: // Pair or TwoPair
                     playerScore = result.score;
                     Debug.Log($"Player score: {playerScore}");
-                    isHostTurn = true;
+                    _isHostTurn = true;
+                    StartCoroutine(WaitForHostTurn());
                     break;
             }
-            StartCoroutine(WaitForHostTurn());
+
         }
         void ResolveHostRoll(List<int> values)
         {
             hostDiceScores = values;
+            diceImages.HostTurn();
             RollResult result = EvaluateRoll(values);
 
             switch (result.type)
@@ -193,38 +214,38 @@ namespace Shibala
                     EndRound(playerWins: !dealerWins);
                     break;
             }
-           
-            
+
+
         }
 
         void EndRound(bool playerWins)
         {
-            if (currentRound <=8)
+            if (currentRound >= _totalRounds)
             {
-                currentRound ++;
+                if (playerHealth.currentHealth > 0)
+                    GameManager.instance.ChangeGameState(GameManager.GameState.LevelEnd);
+                else
+                    GameManager.instance.ChangeGameState(GameManager.GameState.GameOver);
+                
+            }
+            else
+            {
+                
+                if (!playerWins)
+                    playerHealth.TakeDamage(1);
+                StartCoroutine(WaitToUpdateRoundNumber());
             }
 
-            if (!playerWins)
-            {
-                playerHealth.TakeDamage(1);
-                if (currentRound >= totalRounds)
-                {
-                    if (playerHealth.currentHealth >=0)
-                    GameManager.instance.ChangeGameState(GameManager.GameState.GameEnd);
-                }
-            }
-            // TODO: update UI / win counters
-            ResetDiceRolls();
-            
-            
+            rollButton.gameObject.SetActive(true);
+
+
 
         }
 
         IEnumerator DeactivateDice(Dice[] diceList) //after each roll
         {
             yield return new WaitForSeconds(4f);
-            waitingForRoll = false;
-            for (int i = 0; i < diceList.Length; i ++)
+            for (int i = 0; i < diceList.Length; i++)
             {
                 diceList[i].gameObject.SetActive(false);
             }
@@ -235,6 +256,12 @@ namespace Shibala
             yield return new WaitForSeconds(4f);
             ThrowHostDice();
 
+        }
+
+        IEnumerator WaitToUpdateRoundNumber()
+        {
+            yield return new WaitForSeconds(2);
+            currentRound++;
         }
 
 

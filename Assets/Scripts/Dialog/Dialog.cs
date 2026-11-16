@@ -10,22 +10,22 @@ namespace Shibala
 
         [SerializeField] int currentLine;
         [SerializeField] TextMeshProUGUI Textbox;
-        string currentText = "";
-
         [SerializeField] Button LevelStartButton;
         [SerializeField] Button BacktoPOVButton;
         [SerializeField] Button NextTextButton;
 
         string[] hostDialog =
         {
-            "Looks like someone finally woke up.", //0
-            "How did you get here, you ask?", //1
-            "Heh. It's not like I know",//2
-            "Don't get mad at me. I'm just a humble busker.", //3
-            "Look, the trains don't start up again for another few hours", //4
-            "Care to pass the time by playing my game?" //5
+            "You look a little lost", //1
+            "Where are we?", //2
+            "This is the Ho Feng night market.",//3
+            "If you're trying to get to Taipei, you took a wrong turn somewhere", //4
+            "Don't get mad at me. I'm just a humble busker.", //5
+            "Look, the only way you'll get out of here is by train...but the next one doesn't come for another hour", //6
+            "Care to pass the time by playing my game?" //7
 
         };
+       
 
         void Start()
         {

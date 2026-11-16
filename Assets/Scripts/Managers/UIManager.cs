@@ -9,6 +9,7 @@ namespace Shibala
         [Header("UI Elements")]
         public TextMeshProUGUI playerScore;
         public TextMeshProUGUI hostScore;
+        public TextMeshProUGUI roundNumberText;
         [SerializeField] Slider playerHealthBar;
 
         [SerializeField] Health playerHealth;
@@ -32,6 +33,11 @@ namespace Shibala
         {
             playerScore.text = "";
             hostScore.text = "";
+            roundNumberText.text = "Round: "+ DiceManager.instance.currentRound;
+        }
+        void LateUpdate()
+        {
+            UpdateRoundNumberDisplay();
         }
         public void UpdateHealthDisplay(float currentHealth)
         {
@@ -39,11 +45,11 @@ namespace Shibala
         }
         public void ShowGameOver()
         {
-            
+            Debug.Log("You died! Game over");
         }
         public void ShowGameComplete()
         {
-            
+            Debug.Log("Congratulations, you won!");
         }
         public void ShowGamePaused()
         {
@@ -74,6 +80,10 @@ namespace Shibala
         public void UpdateHostScoreDisplay()
         {
             hostScore.text = DiceManager.instance.hostScore.ToString();
+        }
+        public void UpdateRoundNumberDisplay()
+        {
+            roundNumberText.text = "Round: "+ DiceManager.instance.currentRound.ToString();
         }
 
 

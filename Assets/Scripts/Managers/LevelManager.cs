@@ -5,11 +5,11 @@ namespace Shibala
 {
     public class LevelManager : MonoBehaviour
     {
-       [SerializeField] UnityEvent OnLevelStart;
-       [SerializeField] UnityEvent OnLevelEnd;
+        [SerializeField] UnityEvent OnLevelStart;
+        [SerializeField] UnityEvent OnLevelEnd;
 
-       //bool
-       public bool isLevelStarted;
+        //bool
+        public bool isLevelStarted;
 
         public static LevelManager instance;
 
@@ -23,19 +23,21 @@ namespace Shibala
         }
         void Start()
         {
-         isLevelStarted = false;
+            isLevelStarted = false;
         }
 
         public void LevelStart()
         {
             OnLevelStart?.Invoke();
             isLevelStarted = true;
-            
+            GameManager.instance.ChangeGameState(GameManager.GameState.LevelStart);
+
         }
         public void LevelEnd()
         {
             OnLevelEnd?.Invoke();
             isLevelStarted = false;
+            GameManager.instance.ChangeGameState(GameManager.GameState.LevelEnd);
         }
     }
 }

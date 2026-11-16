@@ -15,10 +15,6 @@ namespace Shibala
             GameEnd,
             LevelStart,
             LevelEnd,
-            PlayerTurnStart,
-            PlayerTurnEnd,
-            HostTurnStart,
-            HostTurnEnd,
             GamePaused
             
         }
@@ -93,18 +89,6 @@ namespace Shibala
                 case GameState.LevelEnd:
                     OnLevelEnd();
                     break;
-                case GameState.PlayerTurnStart:
-                    OnPlayerTurnStart();
-                    break;
-                case GameState.PlayerTurnEnd:
-                    OnPlayerTurnEnd();
-                    break;
-                case GameState.HostTurnStart:
-                    OnHostTurnStart();
-                    break;
-                case GameState.HostTurnEnd:
-                    OnHostTurnEnd();
-                    break;
                 case GameState.GamePaused:
                     OnGamePaused();
                     break;
@@ -144,7 +128,6 @@ namespace Shibala
         void OnLevelStart()
         {
             Debug.Log("GameState: Level start");
-            currentLevel.LevelStart();
             hostUICanvas.SetActive(false);
             tableUICanvas.SetActive(true);
 
@@ -153,39 +136,11 @@ namespace Shibala
         void OnLevelEnd()
         {
             Debug.Log("GameState: Level end");
-            DiceManager.instance.ResetDiceRolls();
-            ChangeGameState(GameState.GamePlaying);
-             hostUICanvas.SetActive(true);
+            hostUICanvas.SetActive(true);
             tableUICanvas.SetActive(false);
 
         }
-        void OnPlayerTurnStart()
-        {
-            Debug.Log("GameState: Player turn start");
-            DiceManager.instance.ResetDiceRolls();
-            UIManager.instance.rollButton.gameObject.SetActive(true);
-
-          
-        }
-        void OnPlayerTurnEnd()
-        {
-            Debug.Log("GameState: Player turn end");
-            UIManager.instance.rollButton.gameObject.SetActive(false);
-            UIManager.instance.UpdatePlayerScoreDisplay();
-
-            
-        }
-        void OnHostTurnStart()
-        {
-            Debug.Log("GameState: Host turn start");
-            //roll for host
-           
-        }
-        void OnHostTurnEnd()
-        {
-            Debug.Log("GameState: Host turn end");
-            UIManager.instance.UpdateHostScoreDisplay();
-        }
+       
 
         void OnGamePaused()
         {
@@ -196,6 +151,7 @@ namespace Shibala
         public void PauseGameButtonPressed()
         {
             UIManager.instance.ShowGamePaused();
+            ChangeGameState(GameState.GamePaused);
 
         }
 
