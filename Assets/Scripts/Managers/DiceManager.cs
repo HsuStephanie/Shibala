@@ -34,7 +34,7 @@ namespace Shibala
         public int playerScore;
         public int hostScore;
 
-        
+
 
         int _totalRounds = 10;
         public int currentRound;
@@ -113,7 +113,7 @@ namespace Shibala
         public void ThrowDice()
         {
             ResetDiceRolls();
-           
+
             _waitingForRoll = true;
             _rollStartTime = Time.time;
             foreach (Dice dice in playerDiceRolls)
@@ -123,7 +123,7 @@ namespace Shibala
             }
             rollButton.gameObject.SetActive(false);
             StartCoroutine(DeactivateDice(playerDiceRolls));
-            
+
         }
         public void ThrowHostDice()
         {
@@ -215,7 +215,6 @@ namespace Shibala
                     break;
             }
 
-
         }
 
         void EndRound(bool playerWins)
@@ -223,14 +222,17 @@ namespace Shibala
             if (currentRound >= _totalRounds)
             {
                 if (playerHealth.currentHealth > 0)
-                    GameManager.instance.ChangeGameState(GameManager.GameState.LevelEnd);
+
+                {
+                    GameManager.instance.isLevelOver = true;
+                    rollButton.gameObject.SetActive(false);
+                }
+
                 else
                     GameManager.instance.ChangeGameState(GameManager.GameState.GameOver);
-                
             }
             else
             {
-                
                 if (!playerWins)
                     playerHealth.TakeDamage(1);
                 StartCoroutine(WaitToUpdateRoundNumber());

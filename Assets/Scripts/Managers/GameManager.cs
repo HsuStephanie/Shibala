@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Shibala
@@ -16,32 +17,36 @@ namespace Shibala
             LevelStart,
             LevelEnd,
             GamePaused
-            
+
         }
         public GameState currentGameState = GameState.GameIntro;
+        public static GameManager instance = null;
 
         [Header("Camera")]
         [SerializeField] Camera playerCamera = null;
-        // [SerializeField] Camera tableCamera = null;
+
 
         [Header("UI panels")]
+        [SerializeField] GameObject mainUICanvas;
         [SerializeField] GameObject tableUICanvas;
         [SerializeField] GameObject hostUICanvas;
-        [SerializeField] GameObject mainUICanvas;
-        
-        [Header("Level manager")]
-        public LevelManager currentLevel;
+        [SerializeField] GameObject gameEndUICanvas;
 
-        public static GameManager instance = null;
+        [Header("Other scripts")]
+        public LevelManager currentLevel;
+        [SerializeField] Dialog dialog;
+
+        public bool isLevelOver = false;
+        bool _gameStart = false;
 
         void Awake()
         {
-             if (instance != null)
+            if (instance != null)
             {
                 Destroy(gameObject);
                 return;
             }
-            instance =this;
+            instance = this;
         }
         void Start()
         {
@@ -50,6 +55,7 @@ namespace Shibala
         }
         void Update()
         {
+            StartGamePlay();
             if (PlayerInput.instance.pausePressed)
             {
                 if (currentGameState == GameState.GamePaused)
@@ -98,9 +104,9 @@ namespace Shibala
 
         void OnGameIntro()
         {
-          Debug.Log("GameState: Game Intro");   
+            Debug.Log("GameState: Game Intro");
         }
-        
+
         void OnGameStart()
         {
             Debug.Log("GameState: Game Start");
@@ -121,8 +127,9 @@ namespace Shibala
 
         void OnGameEnd()
         {
+            gameEndUICanvas = GameObject.FindGameObjectWithTag("Game End UI Canvas");
             Debug.Log("GameState: Game end");
-            //show game end screen
+            gameEndUICanvas.SetActive(true);
         }
 
         void OnLevelStart()
@@ -136,11 +143,10 @@ namespace Shibala
         void OnLevelEnd()
         {
             Debug.Log("GameState: Level end");
-            hostUICanvas.SetActive(true);
-            tableUICanvas.SetActive(false);
-
+            SceneManagementScript.instance.StartSelectedScene(2);
+            ChangeGameState(GameState.GamePlaying);
         }
-       
+
 
         void OnGamePaused()
         {
@@ -154,6 +160,42 @@ namespace Shibala
             ChangeGameState(GameState.GamePaused);
 
         }
+        public void EndGameButtonPressed()
+        {
+            Debug.Log("End game button pressed");
+            if (isLevelOver)
+            {
+                ChangeGameState(GameState.LevelEnd);
+            }
+            else
+            {
+                Debug.Log("Level isn't over yet!");
+                dialog.KeepPlayerAtTable();
+
+
+            }
+
+
+        }
+
+        void StartGamePlay()
+        {
+            if (_gameStart) return;
+
+            bool keyPressed = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
+            bool mousePressed = Mouse.current != null && (
+                Mouse.current.leftButton.wasPressedThisFrame ||
+                Mouse.current.rightButton.wasPressedThisFrame ||
+                Mouse.current.middleButton.wasPressedThisFrame);
+
+            if (keyPressed || mousePressed)
+            {
+                _gameStart = true;
+                ChangeGameState(GameState.GamePlaying);
+            }
+        }
+
+
 
     }
 }

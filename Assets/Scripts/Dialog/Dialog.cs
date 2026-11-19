@@ -13,6 +13,7 @@ namespace Shibala
         [SerializeField] Button LevelStartButton;
         [SerializeField] Button BacktoPOVButton;
         [SerializeField] Button NextTextButton;
+        [SerializeField] Button closeDialogButton;
 
         string[] hostDialog =
         {
@@ -24,6 +25,11 @@ namespace Shibala
             "Look, the only way you'll get out of here is by train...but the next one doesn't come for another hour", //6
             "Care to pass the time by playing my game?" //7
 
+        };
+
+        string[] hostDialog1 =
+        {
+            "Hey, what's the rush? Why don't you stay a little longer?"
         };
        
 
@@ -58,6 +64,12 @@ namespace Shibala
             LevelStartButton.gameObject.SetActive(true);
             BacktoPOVButton.gameObject.SetActive(true);
             NextTextButton.gameObject.SetActive(false);
+        }
+
+        public void KeepPlayerAtTable()
+        {
+            Textbox.text = hostDialog1[0];
+            closeDialogButton.gameObject.SetActive(true);
         }
 
 

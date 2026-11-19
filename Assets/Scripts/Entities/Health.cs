@@ -10,7 +10,7 @@ namespace Shibala
         public event Action<float> OnHealthChanged;
         public event Action OnDeath;
         
-        int maxHealth = 5;
+        int maxHealth = 10;
 
         void Awake()
         {
