@@ -18,7 +18,7 @@ namespace Shibala
         bool _fading;
 
 
-        void Start()
+        void Awake()
         {
             currentPos.localPosition = gameObject.transform.localPosition;
             _color = text.color;

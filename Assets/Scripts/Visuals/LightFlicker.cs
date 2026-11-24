@@ -1,19 +1,33 @@
+using System.Collections;
 using UnityEngine;
 
 namespace Shibala
 {
+    [RequireComponent(typeof(Light))]
     public class LightFlicker : MonoBehaviour
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        [SerializeField] float maxEmission = 50f;
+        [SerializeField] float minEmission = 25f;
+        
+        // Update is called once per frame
         void Start()
         {
-        
+            StartCoroutine(RandomFlicker());
         }
 
-        // Update is called once per frame
-        void Update()
+        IEnumerator RandomFlicker()
         {
-        
+            gameObject.GetComponent<Light>().intensity = Random.Range(minEmission, maxEmission);
+            yield return new WaitForSeconds(.1f);
+            gameObject.GetComponent<Light>().intensity = Random.Range(minEmission, maxEmission);
+            yield return new WaitForSeconds(.2f);
+            gameObject.GetComponent<Light>().intensity = Random.Range(minEmission, maxEmission);
+            yield return new WaitForSeconds(1f);
+
+            StartCoroutine(RandomFlicker());
+            
+
+
         }
     }
 }

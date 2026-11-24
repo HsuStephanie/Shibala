@@ -18,25 +18,27 @@ namespace Shibala
         public static UIManager instance;
 
         [SerializeField] GameObject pausePanel;
-        [SerializeField] GameObject talkPanel;
+        [SerializeField] GameObject dialogPanel;
      
         void Awake()
         {
-            if (instance != null)
+            if (instance != null && instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            instance =this;
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         void Start()
         {
-            playerScore.text = "";
-            hostScore.text = "";
-            roundNumberText.text = "Round: "+ DiceManager.instance.currentRound;
+            if (DiceManager.instance == null) return;
+            
         }
         void LateUpdate()
         {
+            if (DiceManager.instance == null) return;
+            else
             UpdateRoundNumberDisplay();
         }
         public void UpdateHealthDisplay(float currentHealth)
@@ -68,18 +70,14 @@ namespace Shibala
             
         }
 
-        public void ShowTalkPanel()
-        {
-            
-        }
         public void UpdatePlayerScoreDisplay()
         {
-            playerScore.text = DiceManager.instance.playerScore.ToString();
+            playerScore.text = "Player score:" + DiceManager.instance.playerScore.ToString();
            
         }
         public void UpdateHostScoreDisplay()
         {
-            hostScore.text = DiceManager.instance.hostScore.ToString();
+            hostScore.text = "Host score:" + DiceManager.instance.hostScore.ToString();
         }
         public void UpdateRoundNumberDisplay()
         {
@@ -91,8 +89,6 @@ namespace Shibala
         {
             playerHealth.OnDeath += ShowGameOver;
             playerHealth.OnHealthChanged += UpdateHealthDisplay;
-
-            
 
         }
         void OnDisable()

@@ -12,7 +12,10 @@ namespace Shibala
         
     
         CharacterController _characterController;
-
+        void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+        }
         void Start()
         {
             _characterController = GetComponent<CharacterController>();

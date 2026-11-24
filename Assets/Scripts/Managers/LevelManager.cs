@@ -15,11 +15,13 @@ namespace Shibala
 
         void Awake()
         {
-            if (instance != null)
+             if (instance != null && instance != this)
             {
                 Destroy(gameObject);
+                return;
             }
             instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         void Start()
         {

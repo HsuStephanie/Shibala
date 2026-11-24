@@ -5,16 +5,16 @@ namespace Shibala
 {
     public class Health : MonoBehaviour
     {
-        public int currentHealth {get; private set;}
-        
+        public int currentHealth { get; private set; }
+
         public event Action<float> OnHealthChanged;
         public event Action OnDeath;
-        
+
         int maxHealth = 10;
 
         void Awake()
         {
-            currentHealth = maxHealth;
+            currentHealth = 5;
         }
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -35,12 +35,16 @@ namespace Shibala
             {
                 Die();
             }
-          
+
         }
-        public void Heal (int amount = 1)
+        public void Heal(int amount = 1)
         {
-            currentHealth += amount;
-            OnHealthChanged?.Invoke(currentHealth);
+            if (currentHealth < maxHealth)
+            {
+                currentHealth += amount;
+                OnHealthChanged?.Invoke(currentHealth);
+            }
+
         }
 
 

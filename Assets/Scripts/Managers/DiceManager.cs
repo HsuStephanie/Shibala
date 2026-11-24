@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,6 +23,7 @@ namespace Shibala
         }
 
         [SerializeField] Button rollButton;
+        [SerializeField] GameObject tableDialogBox;
 
         public Dice[] playerDiceRolls;
         public List<int> playerDiceScores = new List<int>();
@@ -43,12 +43,14 @@ namespace Shibala
 
         [Header("Other scripts")]
         [SerializeField] Health playerHealth;
+        [SerializeField] TableDialog tableDialog;
         [SerializeField] DiceImages diceImages;
 
         //bools
         bool _isHostTurn;
         bool _waitingForRoll;
         float _rollStartTime;
+        bool _lastRound;
 
         void Awake()
         {
@@ -59,14 +61,16 @@ namespace Shibala
             }
             instance = this;
         }
-        void Start()
+
+        void OnEnable()
         {
             _isHostTurn = false;
             _waitingForRoll = false;
             playerScore = 0;
             hostScore = 0;
             currentRound = 1;
-
+            tableDialogBox.gameObject.SetActive(true);
+            tableDialog.ShowLine(0);
         }
 
         void Update()
@@ -88,7 +92,12 @@ namespace Shibala
             //update displays
             UIManager.instance.UpdatePlayerScoreDisplay();
             UIManager.instance.UpdateHostScoreDisplay();
-
+            if (currentRound == 10 && !_lastRound)
+            {
+                _lastRound = true;
+                tableDialogBox.SetActive(true);
+                tableDialog.ShowLine(6);
+            }
         }
         static bool AllAtRest(Dice[] dice)
         {
@@ -173,16 +182,35 @@ namespace Shibala
                 case RollType.NoMatch:
                     Debug.Log("Player: no match, reroll");
                     rollButton.gameObject.SetActive(true);
+                    tableDialogBox.SetActive(true);
+                    tableDialog.ShowLine(3);
                     break;
 
                 case RollType.FourofAKind:
                     Debug.Log("Player rolled four of a kind. Player wins the round!");
+                    tableDialogBox.SetActive(true);
+                    tableDialog.ShowLine(1);
                     EndRound(playerWins: true);
                     break;
 
                 default: // Pair or TwoPair
                     playerScore = result.score;
                     Debug.Log($"Player score: {playerScore}");
+                    if (playerScore < 6)
+                    {
+                        tableDialogBox.SetActive(true);
+                        tableDialog.ShowLine(5);
+                    }
+                    if (playerScore > 10)
+                    {
+                        tableDialogBox.SetActive(true);
+                        tableDialog.ShowLine(4);
+                    }
+                    if (result.type == RollType.TwoPair)
+                    {
+                        tableDialogBox.SetActive(true);
+                        tableDialog.ShowLine(2);
+                    }
                     _isHostTurn = true;
                     StartCoroutine(WaitForHostTurn());
                     break;
@@ -224,6 +252,8 @@ namespace Shibala
                 if (playerHealth.currentHealth > 0)
 
                 {
+                    tableDialogBox.SetActive(true);
+                    tableDialog.ShowLine(7);
                     GameManager.instance.isLevelOver = true;
                     rollButton.gameObject.SetActive(false);
                 }

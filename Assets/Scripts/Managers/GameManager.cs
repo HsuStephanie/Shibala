@@ -16,6 +16,7 @@ namespace Shibala
             GameEnd,
             LevelStart,
             LevelEnd,
+            Instructions,
             GamePaused
 
         }
@@ -30,10 +31,10 @@ namespace Shibala
         [SerializeField] GameObject mainUICanvas;
         [SerializeField] GameObject tableUICanvas;
         [SerializeField] GameObject hostUICanvas;
+        [SerializeField] GameObject instructionsCanvas;
         [SerializeField] GameObject gameEndUICanvas;
 
         [Header("Other scripts")]
-        public LevelManager currentLevel;
         [SerializeField] Dialog dialog;
 
         public bool isLevelOver = false;
@@ -41,12 +42,13 @@ namespace Shibala
 
         void Awake()
         {
-            if (instance != null)
+             if (instance != null && instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
             instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         void Start()
         {
@@ -61,7 +63,6 @@ namespace Shibala
                 if (currentGameState == GameState.GamePaused)
                 {
                     ChangeGameState(GameState.GamePlaying);
-                    //uiManager.ShowGamePause();
                 }
                 else if (currentGameState == GameState.GamePlaying)
                 {
@@ -94,6 +95,9 @@ namespace Shibala
                     break;
                 case GameState.LevelEnd:
                     OnLevelEnd();
+                    break;
+                case GameState.Instructions:
+                    OnInstructions();
                     break;
                 case GameState.GamePaused:
                     OnGamePaused();
@@ -146,6 +150,12 @@ namespace Shibala
             SceneManagementScript.instance.StartSelectedScene(2);
             ChangeGameState(GameState.GamePlaying);
         }
+        void OnInstructions()
+        {
+            Debug.Log("Showing instructions");
+            instructionsCanvas.gameObject.SetActive(true);
+
+        }
 
 
         void OnGamePaused()
@@ -153,7 +163,10 @@ namespace Shibala
             Debug.Log("GameState: Game Paused");
             Time.timeScale = 0f;
         }
-
+        public void InstructionsButtonPressed()
+        {
+            ChangeGameState(GameState.Instructions);
+        }
         public void PauseGameButtonPressed()
         {
             UIManager.instance.ShowGamePaused();
