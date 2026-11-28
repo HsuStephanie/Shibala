@@ -69,9 +69,10 @@ namespace Shibala
             playerScore = 0;
             hostScore = 0;
             currentRound = 1;
-            tableDialogBox.gameObject.SetActive(true);
+           tableDialogBox.SetActive(true);
             tableDialog.ShowLine(0);
         }
+       
 
         void Update()
         {
@@ -95,8 +96,8 @@ namespace Shibala
             if (currentRound == 10 && !_lastRound)
             {
                 _lastRound = true;
-                tableDialogBox.SetActive(true);
-                tableDialog.ShowLine(6);
+                // tableDialogBox.SetActive(true);
+                // tableDialog.ShowLine(6);
             }
         }
         static bool AllAtRest(Dice[] dice)
@@ -122,7 +123,7 @@ namespace Shibala
         public void ThrowDice()
         {
             ResetDiceRolls();
-
+            PlayDiceSound();
             _waitingForRoll = true;
             _rollStartTime = Time.time;
             foreach (Dice dice in playerDiceRolls)
@@ -136,6 +137,7 @@ namespace Shibala
         }
         public void ThrowHostDice()
         {
+            PlayDiceSound();
             _waitingForRoll = true;
             _rollStartTime = Time.time;
             foreach (Dice dice in hostDiceRolls)
@@ -269,9 +271,6 @@ namespace Shibala
             }
 
             rollButton.gameObject.SetActive(true);
-
-
-
         }
 
         IEnumerator DeactivateDice(Dice[] diceList) //after each roll
@@ -294,6 +293,11 @@ namespace Shibala
         {
             yield return new WaitForSeconds(2);
             currentRound++;
+        }
+
+        void PlayDiceSound()
+        {
+            AudioManager.instance.PlayClip(1);
         }
 
 

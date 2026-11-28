@@ -14,7 +14,7 @@ namespace Shibala
 
         void Awake()
         {
-            currentHealth = 5;
+            currentHealth = 10;
         }
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
