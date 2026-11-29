@@ -293,6 +293,10 @@ namespace Shibala
         {
             yield return new WaitForSeconds(2);
             currentRound++;
+            if (currentRound ==10)
+            {
+                tableDialog.ShowLine(6);
+            }
         }
 
         void PlayDiceSound()

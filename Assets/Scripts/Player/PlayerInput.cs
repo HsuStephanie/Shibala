@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 namespace Shibala
 {
     [DefaultExecutionOrder(-100)]
@@ -78,6 +79,11 @@ namespace Shibala
             verticalInputArrows = look.y;
 
             activatePressed|= activateAction.action.WasPressedThisFrame();
+            if (pausePressed)
+            {
+                Debug.Log("pause button pressed");
+            }
+
         }
 
         private void ClearInputs()

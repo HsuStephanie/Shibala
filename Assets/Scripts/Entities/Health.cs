@@ -29,6 +29,7 @@ namespace Shibala
         public void TakeDamage(int amount = 1)
         {
             Debug.Log("Player took damage");
+            AudioManager.instance.PlayClip(2);
             currentHealth -= amount;
             OnHealthChanged?.Invoke(currentHealth);
             if (currentHealth <= 0f)

@@ -32,10 +32,11 @@ namespace Shibala
         [SerializeField] GameObject tableUICanvas;
         [SerializeField] GameObject hostUICanvas;
         [SerializeField] GameObject instructionsCanvas;
-        [SerializeField] GameObject gameEndUICanvas;
+    
+        [SerializeField] GameObject tableDialogBox;
 
         [Header("Other scripts")]
-        [SerializeField] Dialog dialog;
+        [SerializeField] TableDialog tableDialog;
 
         public bool isLevelOver = false;
         bool _gameStart = false;
@@ -131,9 +132,9 @@ namespace Shibala
 
         void OnGameEnd()
         {
-            gameEndUICanvas = GameObject.FindGameObjectWithTag("Game End UI Canvas");
+            
             Debug.Log("GameState: Game end");
-            gameEndUICanvas.SetActive(true);
+         
         }
 
         void OnLevelStart()
@@ -183,7 +184,8 @@ namespace Shibala
             else
             {
                 Debug.Log("Level isn't over yet!");
-                dialog.KeepPlayerAtTable();
+                tableDialogBox.SetActive(true);
+                tableDialog.ShowLine(8);
 
 
             }
@@ -208,6 +210,10 @@ namespace Shibala
             }
         }
 
+        public void UnPauseGame()
+        {
+            ChangeGameState(GameState.GamePlaying);
+        }
 
 
     }

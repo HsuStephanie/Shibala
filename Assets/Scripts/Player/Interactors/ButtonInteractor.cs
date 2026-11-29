@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Shibala
 {
-    public class ButtonINteractor : MonoBehaviour
+    public class ButtonInteractor : MonoBehaviour
     {
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()

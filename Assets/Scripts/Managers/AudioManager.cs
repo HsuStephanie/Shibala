@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Shibala
 {
@@ -8,9 +10,15 @@ namespace Shibala
         public static AudioManager instance;
 
         [SerializeField] AudioClip[] audioClips;
+        [SerializeField] AudioSource masterSource;
         [SerializeField] AudioSource backgroundSource;
         [SerializeField] AudioSource soundEffectsSource;
         [SerializeField] int continuousClipID = 0;
+
+        [SerializeField] Slider masterVolumeSlider;
+        [SerializeField] Slider musicVolumeSlider;
+        [SerializeField] Slider SFXVolumeSlider;
+
 
 
         void Awake()
@@ -35,9 +43,9 @@ namespace Shibala
             soundEffectsSource.PlayOneShot(audioClips[clipID]);
         }
 
-        void PlayContinousClip(int clipID)
+        public void PlayContinousClip(int clipID)
         {
-        if (clipID < 0 || clipID >= audioClips.Length) return;
+            if (clipID < 0 || clipID >= audioClips.Length) return;
 
             backgroundSource.clip = audioClips[clipID];
             backgroundSource.loop = true;
@@ -46,6 +54,19 @@ namespace Shibala
         public void StopContinuousClip()
         {
             backgroundSource.Stop();
+        }
+
+        public void AdjustMasterVolume()
+        {
+            masterSource.volume = masterVolumeSlider.value;
+        }
+        public void AdjustMusicVolume()
+        {
+            backgroundSource.volume = musicVolumeSlider.value;
+        }
+        public void AdjustSFXVolume()
+        {
+            soundEffectsSource.volume = SFXVolumeSlider.value;
         }
 
     }
