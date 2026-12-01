@@ -96,9 +96,9 @@ namespace Shibala
             if (currentRound == 10 && !_lastRound)
             {
                 _lastRound = true;
-                // tableDialogBox.SetActive(true);
-                // tableDialog.ShowLine(6);
+
             }
+            
         }
         static bool AllAtRest(Dice[] dice)
         {
@@ -183,9 +183,10 @@ namespace Shibala
             {
                 case RollType.NoMatch:
                     Debug.Log("Player: no match, reroll");
-                    rollButton.gameObject.SetActive(true);
+                    
                     tableDialogBox.SetActive(true);
                     tableDialog.ShowLine(3);
+                    StartCoroutine(WaitToShowDice());
                     break;
 
                 case RollType.FourofAKind:
@@ -297,6 +298,12 @@ namespace Shibala
             {
                 tableDialog.ShowLine(6);
             }
+        }
+
+        IEnumerator WaitToShowDice()
+        {
+            yield return new WaitForSeconds(2);
+            rollButton.gameObject.SetActive(true);
         }
 
         void PlayDiceSound()
