@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 
 namespace Shibala
@@ -11,6 +12,7 @@ namespace Shibala
             if (GameManager.instance.currentGameState != GameManager.GameState.GameEnd)
             {
                 GameManager.instance.ChangeGameState(GameManager.GameState.GameEnd);
+                endGameUI.gameObject.SetActive(true);
             }
 
 

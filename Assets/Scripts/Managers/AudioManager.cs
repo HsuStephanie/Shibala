@@ -19,8 +19,6 @@ namespace Shibala
         [SerializeField] Slider musicVolumeSlider;
         [SerializeField] Slider SFXVolumeSlider;
 
-
-
         void Awake()
         {
             if (instance != null && instance != this)
@@ -56,18 +54,24 @@ namespace Shibala
             backgroundSource.Stop();
         }
 
-        public void AdjustMasterVolume()
+        public void SetMasterVolume()
         {
             masterSource.volume = masterVolumeSlider.value;
+            Debug.Log("Updating Master volume");
         }
-        public void AdjustMusicVolume()
+        public void SetMusicVolume()
         {
             backgroundSource.volume = musicVolumeSlider.value;
+            Debug.Log("Updating background music volume");
         }
-        public void AdjustSFXVolume()
+        public void SetSFXVolume()
         {
             soundEffectsSource.volume = SFXVolumeSlider.value;
+            Debug.Log("Updating SFX volume");
         }
+
+
+
 
     }
 }

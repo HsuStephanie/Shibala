@@ -52,9 +52,9 @@ namespace Shibala
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
+
         void Start()
         {
-            Debug.Log("Gamemanager started");
             ChangeGameState(GameState.GameStart);
         }
         void Update()
@@ -115,6 +115,7 @@ namespace Shibala
 
         void OnGameStart()
         {
+            AudioManager.instance.PlayContinousClip(0);
             Debug.Log("GameState: Game Start");
         }
 
@@ -135,6 +136,7 @@ namespace Shibala
         void OnGameEnd()
         {
             Debug.Log("GameState: Game end");
+            AudioManager.instance.PlayContinousClip(5);
          
         }
 
@@ -173,6 +175,10 @@ namespace Shibala
             ChangeGameState(GameState.GamePaused);
 
         }
+        public void ReturnToGame()
+        {
+            ChangeGameState(GameState.GamePlaying);
+        }
         public void EndGameButtonPressed()
         {
             Debug.Log("End game button pressed");
@@ -206,12 +212,6 @@ namespace Shibala
                 ChangeGameState(GameState.GamePlaying);
             }
         }
-
-        public void UnPauseGame()
-        {
-            ChangeGameState(GameState.GamePlaying);
-        }
-
 
     }
 }
