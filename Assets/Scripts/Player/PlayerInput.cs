@@ -79,10 +79,7 @@ namespace Shibala
             verticalInputArrows = look.y;
 
             activatePressed|= activateAction.action.WasPressedThisFrame();
-            if (pausePressed)
-            {
-                Debug.Log("pause button pressed");
-            }
+
 
         }
 

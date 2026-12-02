@@ -15,6 +15,9 @@ namespace Shibala
         [SerializeField] Button NextTextButton;
         [SerializeField] Button closeDialogButton;
 
+        //pause button disabled
+        [SerializeField] Button pauseButton;
+
         string[] hostDialog =
         {
             "You look a little lost", //1
@@ -31,15 +34,25 @@ namespace Shibala
         {
             "Hey, what's the rush? Why don't you stay a little longer?"
         };
-       
+
 
         void Start()
         {
             NextTextButton.gameObject.SetActive(true);
             ShowLine();
-      
+
         }
-       
+
+        void OnEnable()
+        {
+            if (pauseButton != null) pauseButton.gameObject.SetActive(false);
+        }
+
+        void OnDisable()
+        {
+            if (pauseButton != null) pauseButton.gameObject.SetActive(true);
+        }
+
         public void NextLine()
         {
             currentLine++;
@@ -64,12 +77,6 @@ namespace Shibala
             LevelStartButton.gameObject.SetActive(true);
             BacktoPOVButton.gameObject.SetActive(true);
             NextTextButton.gameObject.SetActive(false);
-        }
-
-        public void KeepPlayerAtTable()
-        {
-            Textbox.text = hostDialog1[0];
-            closeDialogButton.gameObject.SetActive(true);
         }
 
 

@@ -32,6 +32,7 @@ namespace Shibala
         [SerializeField] GameObject tableUICanvas;
         [SerializeField] GameObject hostUICanvas;
         [SerializeField] GameObject instructionsCanvas;
+        [SerializeField] GameObject pausePanel;
     
         [SerializeField] GameObject tableDialogBox;
 
@@ -122,17 +123,17 @@ namespace Shibala
             Debug.Log("GameState: Game playing");
             Time.timeScale = 1f;
             playerCamera.gameObject.SetActive(true);
+            if (pausePanel != null) pausePanel.SetActive(false);
         }
 
         void OnGameOver()
         {
             Debug.Log("GameState: Game over");
-            //show game over screen
+          
         }
 
         void OnGameEnd()
         {
-            
             Debug.Log("GameState: Game end");
          
         }
@@ -155,14 +156,12 @@ namespace Shibala
         {
             Debug.Log("Showing instructions");
             instructionsCanvas.gameObject.SetActive(true);
-
         }
-
-
         void OnGamePaused()
         {
             Debug.Log("GameState: Game Paused");
             Time.timeScale = 0f;
+             if (pausePanel != null) pausePanel.SetActive(true);
         }
         public void InstructionsButtonPressed()
         {
@@ -187,9 +186,7 @@ namespace Shibala
                 tableDialogBox.SetActive(true);
                 tableDialog.ShowLine(8);
 
-
             }
-
 
         }
 

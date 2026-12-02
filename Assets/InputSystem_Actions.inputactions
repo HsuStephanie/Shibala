@@ -1255,7 +1255,18 @@
                 {
                     "name": "",
                     "id": "9c8ea998-8547-4995-9384-2e717a0db597",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "42ee15f9-0b6e-41e2-8b74-8bd01579f48e",
+                    "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1288,7 +1299,7 @@
                 {
                     "name": "",
                     "id": "9bb4a6c2-c8ff-494f-b039-af1272fb85d7",
-                    "path": "<Keyboard>/2",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
