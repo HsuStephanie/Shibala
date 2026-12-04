@@ -45,6 +45,7 @@ namespace Shibala
         [SerializeField] Health playerHealth;
         [SerializeField] TableDialog tableDialog;
         [SerializeField] DiceImages diceImages;
+        [SerializeField] AudioManager audioManager;
 
         //bools
         bool _isHostTurn;
@@ -61,6 +62,11 @@ namespace Shibala
             }
             instance = this;
         }
+        void Start()
+        {
+            audioManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
+
+        }
 
         void OnEnable()
         {
@@ -69,10 +75,10 @@ namespace Shibala
             playerScore = 0;
             hostScore = 0;
             currentRound = 1;
-           tableDialogBox.SetActive(true);
+            tableDialogBox.SetActive(true);
             tableDialog.ShowLine(0);
         }
-       
+
 
         void Update()
         {
@@ -98,7 +104,7 @@ namespace Shibala
                 _lastRound = true;
 
             }
-            
+
         }
         static bool AllAtRest(Dice[] dice)
         {
@@ -183,7 +189,7 @@ namespace Shibala
             {
                 case RollType.NoMatch:
                     Debug.Log("Player: no match, reroll");
-                    
+
                     tableDialogBox.SetActive(true);
                     tableDialog.ShowLine(3);
                     StartCoroutine(WaitToShowDice());
@@ -294,8 +300,9 @@ namespace Shibala
         {
             yield return new WaitForSeconds(2);
             currentRound++;
-            if (currentRound ==10)
+            if (currentRound == 10)
             {
+                tableDialogBox.SetActive(true);
                 tableDialog.ShowLine(6);
             }
         }
@@ -308,7 +315,7 @@ namespace Shibala
 
         void PlayDiceSound()
         {
-            AudioManager.instance.PlayClip(1);
+            audioManager.PlayClip(1);
         }
 
 

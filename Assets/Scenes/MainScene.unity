@@ -1680,6 +1680,7 @@ GameObject:
   - component: {fileID: 81821040}
   - component: {fileID: 81821039}
   - component: {fileID: 81821038}
+  - component: {fileID: 81821041}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -1775,6 +1776,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 81821041}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &81821039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1813,6 +1826,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 81821036}
   m_CullTransparentMesh: 1
+--- !u!114 &81821041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81821036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &89135403
 Mesh:
   m_ObjectHideFlags: 0
@@ -6049,6 +6075,7 @@ GameObject:
   - component: {fileID: 320734177}
   - component: {fileID: 320734176}
   - component: {fileID: 320734175}
+  - component: {fileID: 320734178}
   m_Layer: 5
   m_Name: No
   m_TagString: Untagged
@@ -6132,10 +6159,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 320734178}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6182,6 +6209,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 320734173}
   m_CullTransparentMesh: 1
+--- !u!114 &320734178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320734173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!1 &330585543 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5342754942718417792, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
@@ -11146,50 +11186,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &511914653
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 511914655}
-  - component: {fileID: 511914654}
-  m_Layer: 0
-  m_Name: SceneManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &511914654
+--- !u!114 &511914654 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 4511316665064197066, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+  m_PrefabInstance: {fileID: 2531461873370417012}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 511914653}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c4b85a6a9d8f4c13be39b9fb6bfc139, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.SceneManagementScript
---- !u!4 &511914655
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 511914653}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 962.9779, y: 268.66266, z: -2.07864}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &513953705
 GameObject:
   m_ObjectHideFlags: 0
@@ -11202,6 +11209,7 @@ GameObject:
   - component: {fileID: 513953709}
   - component: {fileID: 513953708}
   - component: {fileID: 513953707}
+  - component: {fileID: 513953710}
   m_Layer: 5
   m_Name: Next
   m_TagString: Untagged
@@ -11285,10 +11293,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 513953710}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -11335,6 +11343,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 513953705}
   m_CullTransparentMesh: 1
+--- !u!114 &513953710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513953705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &514229070
 Mesh:
   m_ObjectHideFlags: 0
@@ -19628,6 +19649,7 @@ GameObject:
   - component: {fileID: 743937243}
   - component: {fileID: 743937242}
   - component: {fileID: 743937241}
+  - component: {fileID: 743937244}
   m_Layer: 5
   m_Name: CloseDialogInLevel
   m_TagString: Untagged
@@ -19699,10 +19721,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 743937244}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -19749,6 +19771,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 743937239}
   m_CullTransparentMesh: 1
+--- !u!114 &743937244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743937239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!1 &746059260
 GameObject:
   m_ObjectHideFlags: 0
@@ -20311,6 +20346,7 @@ GameObject:
   - component: {fileID: 777671640}
   - component: {fileID: 777671639}
   - component: {fileID: 777671638}
+  - component: {fileID: 777671641}
   m_Layer: 5
   m_Name: Next
   m_TagString: Untagged
@@ -20382,10 +20418,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 777671641}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -20444,6 +20480,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777671636}
   m_CullTransparentMesh: 1
+--- !u!114 &777671641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777671636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &788632873
 Mesh:
   m_ObjectHideFlags: 0
@@ -21037,6 +21086,7 @@ GameObject:
   - component: {fileID: 806031592}
   - component: {fileID: 806031591}
   - component: {fileID: 806031590}
+  - component: {fileID: 806031593}
   m_Layer: 5
   m_Name: LeaveTableButton
   m_TagString: Untagged
@@ -21132,6 +21182,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 806031593}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &806031591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21170,6 +21232,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 806031588}
   m_CullTransparentMesh: 1
+--- !u!114 &806031593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806031588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &811724794
 Mesh:
   m_ObjectHideFlags: 0
@@ -21538,6 +21613,7 @@ GameObject:
   - component: {fileID: 815189732}
   - component: {fileID: 815189731}
   - component: {fileID: 815189730}
+  - component: {fileID: 815189733}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -21645,6 +21721,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 815189733}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &815189731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21683,6 +21771,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 815189728}
   m_CullTransparentMesh: 1
+--- !u!114 &815189733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815189728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &823780250
 Mesh:
   m_ObjectHideFlags: 0
@@ -23556,6 +23657,22 @@ PrefabInstance:
       propertyPath: SFXAudioSource
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3449750801653269257, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449750801653269257, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 924246075}
+    - target: {fileID: 3449750801653269257, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySound
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449750801653269257, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Shibala.ButtonScript, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3586248340043091865, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -23679,7 +23796,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1559544769400192154, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 924246075}
   m_SourcePrefab: {fileID: 100100000, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
 --- !u!1 &921304610 stripped
 GameObject:
@@ -23724,6 +23844,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!1 &924246074 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1559544769400192154, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
+  m_PrefabInstance: {fileID: 921304609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &924246075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924246074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &929244709
 Mesh:
   m_ObjectHideFlags: 0
@@ -25488,6 +25626,63 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1001 &1020773892
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3897042315569981955, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_Name
+      value: ExitSign
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.3557389
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.489544
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -23.202
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442588283646704155, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fe97a0a37b59c4bcd8b79abee01ea585, type: 3}
 --- !u!43 &1027403189
 Mesh:
   m_ObjectHideFlags: 0
@@ -30358,6 +30553,7 @@ GameObject:
   - component: {fileID: 1133975368}
   - component: {fileID: 1133975372}
   - component: {fileID: 1133975371}
+  - component: {fileID: 1133975373}
   m_Layer: 5
   m_Name: InteractWithHost
   m_TagString: Untagged
@@ -30477,6 +30673,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1133975373}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1133975369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30548,6 +30756,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1133975373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133975366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1134951857
 Mesh:
   m_ObjectHideFlags: 0
@@ -31461,6 +31682,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1387113049}
   tableDialog: {fileID: 2054873885}
   diceImages: {fileID: 880000056}
+  audioManager: {fileID: 0}
 --- !u!43 &1171987626
 Mesh:
   m_ObjectHideFlags: 0
@@ -33555,6 +33777,7 @@ GameObject:
   - component: {fileID: 1285030180}
   - component: {fileID: 1285030179}
   - component: {fileID: 1285030178}
+  - component: {fileID: 1285030181}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -33638,10 +33861,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 1285030181}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -33688,6 +33911,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285030176}
   m_CullTransparentMesh: 1
+--- !u!114 &1285030181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285030176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!1 &1289927939
 GameObject:
   m_ObjectHideFlags: 0
@@ -34374,6 +34610,7 @@ GameObject:
   - component: {fileID: 1325920954}
   - component: {fileID: 1325920953}
   - component: {fileID: 1325920952}
+  - component: {fileID: 1325920956}
   m_Layer: 5
   m_Name: Yes
   m_TagString: Untagged
@@ -34413,6 +34650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8360681d6bf4e43058692c0ebc706017, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.BackToMenuButton
+  sceneManagementScript: {fileID: 511914654}
 --- !u!114 &1325920953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34457,22 +34695,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 4
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 511914654}
         m_TargetAssemblyTypeName: Shibala.SceneManagementScript, Assembly-CSharp
         m_MethodName: StartSelectedScene
         m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1325920956}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -34519,6 +34757,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1325920950}
   m_CullTransparentMesh: 1
+--- !u!114 &1325920956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325920950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1325955053
 Mesh:
   m_ObjectHideFlags: 0
@@ -36357,8 +36608,11 @@ MonoBehaviour:
   tableUICanvas: {fileID: 1464336461}
   hostUICanvas: {fileID: 832689576}
   instructionsCanvas: {fileID: 1934773844}
+  pausePanel: {fileID: 0}
   tableDialogBox: {fileID: 2054873883}
   tableDialog: {fileID: 2054873885}
+  sceneManagementScript: {fileID: 0}
+  audioManager: {fileID: 0}
   isLevelOver: 0
 --- !u!1 &1482464108
 GameObject:
@@ -36516,6 +36770,7 @@ MonoBehaviour:
   BacktoPOVButton: {fileID: 1879303754}
   NextTextButton: {fileID: 777671638}
   closeDialogButton: {fileID: 743937241}
+  pauseButton: {fileID: 0}
 --- !u!1 &1487343734
 GameObject:
   m_ObjectHideFlags: 0
@@ -38048,6 +38303,7 @@ GameObject:
   - component: {fileID: 1562206026}
   - component: {fileID: 1562206025}
   - component: {fileID: 1562206024}
+  - component: {fileID: 1562206027}
   m_Layer: 5
   m_Name: Close
   m_TagString: Untagged
@@ -38155,10 +38411,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 1562206027}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -38205,6 +38461,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1562206022}
   m_CullTransparentMesh: 1
+--- !u!114 &1562206027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562206022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1562710552
 Mesh:
   m_ObjectHideFlags: 0
@@ -40624,6 +40893,7 @@ GameObject:
   - component: {fileID: 1738031212}
   - component: {fileID: 1738031211}
   - component: {fileID: 1738031210}
+  - component: {fileID: 1738031213}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -40719,6 +40989,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1738031213}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1738031211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40757,6 +41039,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738031208}
   m_CullTransparentMesh: 1
+--- !u!114 &1738031213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738031208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1739716137
 Mesh:
   m_ObjectHideFlags: 0
@@ -42620,6 +42915,7 @@ GameObject:
   - component: {fileID: 1879303756}
   - component: {fileID: 1879303755}
   - component: {fileID: 1879303754}
+  - component: {fileID: 1879303757}
   m_Layer: 5
   m_Name: CloseConversation
   m_TagString: Untagged
@@ -42691,10 +42987,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 1879303757}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -42777,6 +43073,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1879303752}
   m_CullTransparentMesh: 1
+--- !u!114 &1879303757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879303752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1895236506
 Mesh:
   m_ObjectHideFlags: 0
@@ -43996,6 +44305,7 @@ GameObject:
   - component: {fileID: 1986150048}
   - component: {fileID: 1986150047}
   - component: {fileID: 1986150046}
+  - component: {fileID: 1986150050}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -44059,10 +44369,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 1986150050}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -44129,6 +44439,19 @@ RectTransform:
   m_AnchoredPosition: {x: 291.48895, y: -55.49}
   m_SizeDelta: {x: 165.0521, y: 74.7109}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1986150050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986150045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!43 &1996537679
 Mesh:
   m_ObjectHideFlags: 0
@@ -44924,6 +45247,7 @@ GameObject:
   - component: {fileID: 2018113406}
   - component: {fileID: 2018113405}
   - component: {fileID: 2018113404}
+  - component: {fileID: 2018113407}
   m_Layer: 5
   m_Name: RollDiceButton
   m_TagString: Untagged
@@ -45007,6 +45331,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2018113407}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2018113405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45045,6 +45381,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018113402}
   m_CullTransparentMesh: 1
+--- !u!114 &2018113407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018113402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!1 &2024226295
 GameObject:
   m_ObjectHideFlags: 0
@@ -45641,10 +45990,11 @@ MonoBehaviour:
   - Four of a kind, that's a great roll
   - Two pairs, you take the higher
   - No pairs, roll again
-  - Not bad
-  - Better luck next time
+  - That's a good roll
+  - You rolled pretty low
   - Last round, make it count!
   - Sigh, I guess I made you a promise. Here's your ticket
+  - Hey, let's play a litle longer. What do you say?
 --- !u!114 &2054873886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45788,7 +46138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4902623839358671783, guid: c8a0855a50e1842fa8dda9265c3e52fa, type: 3}
       propertyPath: m_Volume
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5677928513139562415, guid: c8a0855a50e1842fa8dda9265c3e52fa, type: 3}
       propertyPath: SFXVolumeSlider
@@ -46474,6 +46824,7 @@ GameObject:
   - component: {fileID: 2102077364}
   - component: {fileID: 2102077363}
   - component: {fileID: 2102077362}
+  - component: {fileID: 2102077365}
   m_Layer: 5
   m_Name: StartLevel
   m_TagString: Untagged
@@ -46545,10 +46896,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Shibala.AudioManager, Assembly-CSharp
-        m_MethodName: PlayClip
-        m_Mode: 3
+      - m_Target: {fileID: 2102077365}
+        m_TargetAssemblyTypeName: Shibala.ButtonScript, Assembly-CSharp
+        m_MethodName: PlaySound
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -46631,6 +46982,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2102077360}
   m_CullTransparentMesh: 1
+--- !u!114 &2102077365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102077360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b471b71fbde149ba97f10326c5173e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
+  audioManager: {fileID: 0}
 --- !u!1 &2102344435
 GameObject:
   m_ObjectHideFlags: 0
@@ -49495,6 +49859,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b0cd0232d367d4d2da1d3124b6f49320, type: 3}
+--- !u!1001 &2531461873370417012
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 962.9779
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 268.66266
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.07864
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615730362543588458, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803381714820772601, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
+      propertyPath: m_Name
+      value: SceneManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
 --- !u!1001 &6606708324188830827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49509,7 +49930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.022
+      value: 2.18
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -49517,11 +49938,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -20.127
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.49244475
+      value: -0.9999363
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalRotation.x
@@ -49529,7 +49950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.87034374
+      value: 0.011289634
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalRotation.z
@@ -49541,7 +49962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 239.00299
+      value: 358.706
       objectReference: {fileID: 0}
     - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -51485,7 +51906,7 @@ SceneRoots:
   - {fileID: 1371194972}
   - {fileID: 6606708324188830827}
   - {fileID: 1467559332}
-  - {fileID: 511914655}
+  - {fileID: 2531461873370417012}
   - {fileID: 1748571427}
   - {fileID: 1983272500}
   - {fileID: 2057110603}
@@ -51500,3 +51921,4 @@ SceneRoots:
   - {fileID: 1674695834}
   - {fileID: 1615819960}
   - {fileID: 1487343735}
+  - {fileID: 1020773892}

@@ -8,6 +8,8 @@ TagManager:
   - Bowl
   - Game End UI Canvas
   - AudioManager
+  - SceneManager
+  - OptionsMenu
   layers:
   - Default
   - TransparentFX

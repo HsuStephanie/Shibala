@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEditor;
 using UnityEngine.SceneManagement;
 
 namespace Shibala
@@ -6,20 +7,17 @@ namespace Shibala
     public class SceneManagementScript : MonoBehaviour
     {
         public static SceneManagementScript instance;
-        
-        
 
         void Awake()
         {
-            if (instance != null && instance != this)
+            if (instance != null)
             {
                 Destroy(gameObject);
                 return;
             }
             instance = this;
-            DontDestroyOnLoad(gameObject);
+             DontDestroyOnLoad(gameObject);
         }
-
         public void StartSelectedScene(int scene)
         {
             SceneManager.LoadScene(scene);

@@ -33,18 +33,20 @@ namespace Shibala
         [SerializeField] GameObject hostUICanvas;
         [SerializeField] GameObject instructionsCanvas;
         [SerializeField] GameObject pausePanel;
-    
+
         [SerializeField] GameObject tableDialogBox;
 
         [Header("Other scripts")]
         [SerializeField] TableDialog tableDialog;
+        [SerializeField] SceneManagementScript sceneManagementScript;
+        [SerializeField] AudioManager audioManager;
 
         public bool isLevelOver = false;
         bool _gameStart = false;
 
         void Awake()
         {
-             if (instance != null && instance != this)
+            if (instance != null && instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -55,6 +57,9 @@ namespace Shibala
 
         void Start()
         {
+            sceneManagementScript = GameObject.FindGameObjectWithTag("SceneManager").GetComponent<SceneManagementScript>();
+            audioManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
+
             ChangeGameState(GameState.GameStart);
         }
         void Update()
@@ -115,7 +120,7 @@ namespace Shibala
 
         void OnGameStart()
         {
-            AudioManager.instance.PlayContinousClip(0);
+            audioManager.PlayContinousClip(0);
             Debug.Log("GameState: Game Start");
         }
 
@@ -130,14 +135,14 @@ namespace Shibala
         void OnGameOver()
         {
             Debug.Log("GameState: Game over");
-          
+
         }
 
         void OnGameEnd()
         {
             Debug.Log("GameState: Game end");
-            AudioManager.instance.PlayContinousClip(5);
-         
+            audioManager.PlayContinousClip(5);
+
         }
 
         void OnLevelStart()
@@ -151,7 +156,7 @@ namespace Shibala
         void OnLevelEnd()
         {
             Debug.Log("GameState: Level end");
-            SceneManagementScript.instance.StartSelectedScene(2);
+            sceneManagementScript.StartSelectedScene(2);
             ChangeGameState(GameState.GamePlaying);
         }
         void OnInstructions()
@@ -163,7 +168,7 @@ namespace Shibala
         {
             Debug.Log("GameState: Game Paused");
             Time.timeScale = 0f;
-             if (pausePanel != null) pausePanel.SetActive(true);
+            if (pausePanel != null) pausePanel.SetActive(true);
         }
         public void InstructionsButtonPressed()
         {

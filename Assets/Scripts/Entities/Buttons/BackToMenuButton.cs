@@ -4,9 +4,15 @@ namespace Shibala
 {
     public class BackToMenuButton : MonoBehaviour
     {
+        [SerializeField] SceneManagementScript sceneManagementScript;
+
+        void Start()
+        {
+            sceneManagementScript = GameObject.FindGameObjectWithTag("SceneManager").GetComponent<SceneManagementScript>();
+        }
         void OnMouseUpAsButton()
         {
-            SceneManagementScript.instance.StartSelectedScene(0);
+            sceneManagementScript.StartSelectedScene(0);
         }
     }
 }

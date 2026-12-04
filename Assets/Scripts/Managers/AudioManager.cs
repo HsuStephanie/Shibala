@@ -1,5 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 namespace Shibala
@@ -10,15 +10,17 @@ namespace Shibala
         public static AudioManager instance;
 
         [SerializeField] AudioClip[] audioClips;
-        [SerializeField] AudioSource masterSource;
-        [SerializeField] AudioSource backgroundSource;
-        [SerializeField] AudioSource soundEffectsSource;
+   
+        public AudioSource backgroundSource;
+        public AudioSource soundEffectsSource;
         [SerializeField] int continuousClipID = 0;
 
-        [SerializeField] Slider masterVolumeSlider;
-        [SerializeField] Slider musicVolumeSlider;
-        [SerializeField] Slider SFXVolumeSlider;
+      
+        public Slider musicVolumeSlider;
+        public Slider SFXVolumeSlider;
 
+        
+       
         void Awake()
         {
             if (instance != null && instance != this)
@@ -32,7 +34,10 @@ namespace Shibala
         }
         void Start()
         {
+            
             PlayContinousClip(continuousClipID);
+          
+            
         }
 
         public void PlayClip(int clipID)
@@ -54,15 +59,11 @@ namespace Shibala
             backgroundSource.Stop();
         }
 
-        public void SetMasterVolume()
-        {
-            masterSource.volume = masterVolumeSlider.value;
-            Debug.Log("Updating Master volume");
-        }
         public void SetMusicVolume()
         {
-            backgroundSource.volume = musicVolumeSlider.value;
-            Debug.Log("Updating background music volume");
+           
+            backgroundSource.volume= musicVolumeSlider.value;
+            
         }
         public void SetSFXVolume()
         {
@@ -70,6 +71,7 @@ namespace Shibala
             Debug.Log("Updating SFX volume");
         }
 
+      
 
 
 
