@@ -1,17 +1,19 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace Shibala
 {
-    public class SFXVolumeSlider : UIVolumeSlider
+    public class SFXVolumeSlider : UIVolumeSlider, IPointerUpHandler
     {
-        protected override void Start()
-        {
-            base.Start();
-        }
+       [SerializeField] int previewClipID = 0; // index in AudioManager's audioClips array
 
-        public override void SetVolume()
+        void Reset() { parameterName = "SFXVolume"; }
+
+        public void OnPointerUp(PointerEventData eventData)
         {
-            audioManager.SetSFXVolume();
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayClip(previewClipID);
         }
     }
+    
 }

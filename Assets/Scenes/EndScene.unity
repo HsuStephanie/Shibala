@@ -9975,7 +9975,7 @@ PrefabInstance:
     - target: {fileID: 5677928513139562415, guid: c8a0855a50e1842fa8dda9265c3e52fa, type: 3}
       propertyPath: masterVolumeSlider
       value: 
-      objectReference: {fileID: 1132625491}
+      objectReference: {fileID: 0}
     - target: {fileID: 7549087264789817898, guid: c8a0855a50e1842fa8dda9265c3e52fa, type: 3}
       propertyPath: m_Name
       value: Audiomanager
@@ -24931,17 +24931,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
---- !u!114 &1132625491 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2322964174417278824, guid: 72c15ac6f316943a2a21371962e2cd10, type: 3}
-  m_PrefabInstance: {fileID: 1132625486}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!43 &1152066614
 Mesh:
   m_ObjectHideFlags: 0
@@ -38261,7 +38250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2ae358476902449aa04e0889aad8824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.RollCredits
-  endPosition: {x: 0, y: 354, z: 0}
+  endPosition: {x: 0, y: 600, z: 0}
   speed: 50
   currentPos: {fileID: 1871382095}
   creditText: {fileID: 726183253}

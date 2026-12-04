@@ -50,11 +50,11 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: c22649629b9aa47ff997b77bda48a5cf
-    name: MyExposedParam 2
+    name: MasterVolume
   - guid: 269998fa5bfdd41b4940814ea4f87f58
-    name: MyExposedParam 1
+    name: musicVolume
   - guid: f6af385fb329948b7a2d21a3f3e77f54
-    name: MyExposedParam
+    name: SFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - 5d1059c03f95d43bc991626d40113f2f
