@@ -10,7 +10,7 @@ namespace Shibala
         {
             sceneManagementScript = GameObject.FindGameObjectWithTag("SceneManager").GetComponent<SceneManagementScript>();
         }
-        void OnMouseUpAsButton()
+        public void BackToMenu()
         {
             sceneManagementScript.StartSelectedScene(0);
         }

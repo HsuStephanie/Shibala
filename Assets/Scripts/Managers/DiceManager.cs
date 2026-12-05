@@ -261,10 +261,11 @@ namespace Shibala
                 if (playerHealth.currentHealth > 0)
 
                 {
+                    rollButton.gameObject.SetActive(false);
                     tableDialogBox.SetActive(true);
                     tableDialog.ShowLine(7);
                     GameManager.instance.isLevelOver = true;
-                    rollButton.gameObject.SetActive(false);
+                    
                 }
 
                 else
@@ -275,9 +276,10 @@ namespace Shibala
                 if (!playerWins)
                     playerHealth.TakeDamage(1);
                 StartCoroutine(WaitToUpdateRoundNumber());
+                rollButton.gameObject.SetActive(true);
             }
 
-            rollButton.gameObject.SetActive(true);
+            
         }
 
         IEnumerator DeactivateDice(Dice[] diceList) //after each roll

@@ -9,11 +9,9 @@ namespace Shibala
         void Start()
         {
             audioManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
-        }
-        
-        void OnEnable()
-        {
             audioManager.PlayContinousClip(5);
         }
+        
+       
     }
 }

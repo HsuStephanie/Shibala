@@ -33,6 +33,7 @@ namespace Shibala
         [SerializeField] GameObject hostUICanvas;
         [SerializeField] GameObject instructionsCanvas;
         [SerializeField] GameObject pausePanel;
+        [SerializeField] GameObject tablePausePanel;
 
         [SerializeField] GameObject tableDialogBox;
 
@@ -43,6 +44,7 @@ namespace Shibala
 
         public bool isLevelOver = false;
         bool _gameStart = false;
+        [SerializeField] bool tableActive;
 
         void Awake()
         {
@@ -150,6 +152,7 @@ namespace Shibala
             Debug.Log("GameState: Level start");
             hostUICanvas.SetActive(false);
             tableUICanvas.SetActive(true);
+            tableActive = true;
 
         }
 
@@ -168,7 +171,10 @@ namespace Shibala
         {
             Debug.Log("GameState: Game Paused");
             Time.timeScale = 0f;
-            if (pausePanel != null) pausePanel.SetActive(true);
+         
+            if (pausePanel != null) pausePanel.SetActive(!tableActive);
+            if (tablePausePanel != null) tablePausePanel.SetActive(tableActive);
+
         }
         public void InstructionsButtonPressed()
         {
