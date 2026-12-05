@@ -132,7 +132,7 @@ Buttons by Rich, Shapeforms Audio
 
 
 Game testers
-Jonathan S, 
+Jonathan S, Cristina M, Liam F
 
 
 This game was made with assistance from claude.ai
