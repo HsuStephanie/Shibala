@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEditor;
 using UnityEngine.SceneManagement;
 
 namespace Shibala
@@ -29,12 +28,8 @@ namespace Shibala
         public void ExitGame()
         {
 
-            if (!UnityEditor.EditorApplication.isPlaying)
-            {
                 Application.Quit();
-            }
-            else
-            return;
+                        return;
         }
     }
 }
