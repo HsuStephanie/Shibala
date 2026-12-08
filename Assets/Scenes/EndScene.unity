@@ -5628,6 +5628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!43 &323569631
 Mesh:
   m_ObjectHideFlags: 0
@@ -6759,110 +6760,6 @@ Light:
   m_CorrespondingSourceObject: {fileID: 306777676914328046, guid: b35546c97de034be4898fa102980c31f, type: 3}
   m_PrefabInstance: {fileID: 83199035321769188}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &416597036
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 416597040}
-  - component: {fileID: 416597039}
-  - component: {fileID: 416597038}
-  - component: {fileID: 416597041}
-  m_Layer: 0
-  m_Name: Playerspawnlocation
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!23 &416597038
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416597036}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &416597039
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416597036}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &416597040
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416597036}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.505, y: 0.356, z: 10.607}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &416597041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416597036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c738c701e97984e509a94fdcd9772c58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shibala.SpawnPlayer
-  player: {fileID: 0}
 --- !u!1 &418908324
 GameObject:
   m_ObjectHideFlags: 0
@@ -9939,6 +9836,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8a0855a50e1842fa8dda9265c3e52fa, type: 3}
+--- !u!1001 &630774992
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4787340259131919420, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.505
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.607
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369497482288899037, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
 --- !u!1 &652040780
 GameObject:
   m_ObjectHideFlags: 0
@@ -12713,6 +12667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!43 &818384131
 Mesh:
   m_ObjectHideFlags: 0
@@ -25913,6 +25868,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!43 &1232827094
 Mesh:
   m_ObjectHideFlags: 0
@@ -26483,17 +26439,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.000030517578, y: 0.000061035156}
   m_SizeDelta: {x: 0.000061035, y: 43.7}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1282347156 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4511316665064197066, guid: bedab42ba474847558a4e3ccd7e3f9ab, type: 3}
-  m_PrefabInstance: {fileID: 706354711}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c4b85a6a9d8f4c13be39b9fb6bfc139, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shibala.SceneManagementScript
 --- !u!1 &1294178356
 GameObject:
   m_ObjectHideFlags: 0
@@ -27268,10 +27213,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1282347156}
-        m_TargetAssemblyTypeName: Shibala.SceneManagementScript, Assembly-CSharp
-        m_MethodName: StartSelectedScene
-        m_Mode: 3
+      - m_Target: {fileID: 1325920952}
+        m_TargetAssemblyTypeName: Shibala.BackToMenuButton, Assembly-CSharp
+        m_MethodName: BackToMenu
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -27343,6 +27288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!1 &1328277032
 GameObject:
   m_ObjectHideFlags: 0
@@ -27516,6 +27462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!43 &1328723000
 Mesh:
   m_ObjectHideFlags: 0
@@ -33420,7 +33367,7 @@ MonoBehaviour:
       m_Flags: 0
       m_Priority: 0
     m_Reference: {fileID: 0}
-  m_PlayerPrefab: {fileID: 3889795463855346235, guid: b485e22bd4cb44fbe833d6f256110aef, type: 3}
+  m_PlayerPrefab: {fileID: 4787340259131919420, guid: e5310b3df11ba4c5bac9f46578fbc4e2, type: 3}
   m_SplitScreen: 0
   m_MaintainAspectRatioInSplitScreen: 0
   m_FixedNumberOfSplitScreens: -1
@@ -34992,6 +34939,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!1 &1738791471
 GameObject:
   m_ObjectHideFlags: 0
@@ -40911,6 +40859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!43 &2047036713
 Mesh:
   m_ObjectHideFlags: 0
@@ -41260,6 +41209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shibala.ButtonScript
   audioManager: {fileID: 0}
+  sceneManagementScript: {fileID: 0}
 --- !u!1 &2071239261
 GameObject:
   m_ObjectHideFlags: 0
@@ -43593,7 +43543,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1371194972}
-  - {fileID: 416597040}
+  - {fileID: 630774992}
   - {fileID: 1710454193}
   - {fileID: 418908328}
   - {fileID: 832575519}

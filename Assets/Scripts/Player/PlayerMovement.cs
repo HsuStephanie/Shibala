@@ -14,7 +14,7 @@ namespace Shibala
         CharacterController _characterController;
         void Awake()
         {
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad(gameObject);
         }
         void Start()
         {

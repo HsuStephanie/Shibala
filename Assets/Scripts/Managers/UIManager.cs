@@ -28,7 +28,7 @@ namespace Shibala
                 return;
             }
             instance = this;
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad(gameObject);
         }
         void Start()
         {

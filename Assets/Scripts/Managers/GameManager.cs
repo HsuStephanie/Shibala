@@ -54,7 +54,7 @@ namespace Shibala
                 return;
             }
             instance = this;
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad(gameObject);
         }
 
         void Start()
@@ -118,6 +118,7 @@ namespace Shibala
         void OnGameIntro()
         {
             Debug.Log("GameState: Game Intro");
+            audioManager.PlayContinousClip(7);
         }
 
         void OnGameStart()
@@ -205,6 +206,10 @@ namespace Shibala
 
             }
 
+        }
+        public void BacktoMenuButtonPressed()
+        {
+            ChangeGameState(GameState.GameIntro);
         }
 
         void StartGamePlay()

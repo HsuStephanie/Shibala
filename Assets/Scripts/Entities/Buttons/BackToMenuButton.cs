@@ -12,7 +12,9 @@ namespace Shibala
         }
         public void BackToMenu()
         {
+            GameManager.instance.BacktoMenuButtonPressed();
             sceneManagementScript.StartSelectedScene(0);
+            
         }
     }
 }
