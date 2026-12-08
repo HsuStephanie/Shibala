@@ -114,6 +114,7 @@ namespace Shibala
 
 @"Shibala was made by Stephanie Hsu
 
+Shibala rules made with assistance by my parents Liwan and Joey Hsu
 
 Visuals
 Font Lacquer Designed by Niki Polyocan, Eli Block
@@ -132,7 +133,7 @@ Buttons by Rich, Shapeforms Audio
 
 
 Game testers
-Jonathan S, Cristina M, Liam F
+Jonathan S, Cristina M, Liam F, Sean M, Kimberly M
 
 
 This game was made with assistance from claude.ai

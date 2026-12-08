@@ -53,6 +53,7 @@ namespace Shibala
         float _rollStartTime;
         bool _lastRound;
 
+
         void Awake()
         {
             if (instance != null)
@@ -265,7 +266,7 @@ namespace Shibala
                     tableDialogBox.SetActive(true);
                     tableDialog.ShowLine(7);
                     GameManager.instance.isLevelOver = true;
-                    
+
                 }
 
                 else
@@ -276,10 +277,10 @@ namespace Shibala
                 if (!playerWins)
                     playerHealth.TakeDamage(1);
                 StartCoroutine(WaitToUpdateRoundNumber());
-                rollButton.gameObject.SetActive(true);
+
             }
 
-            
+
         }
 
         IEnumerator DeactivateDice(Dice[] diceList) //after each roll
@@ -307,12 +308,26 @@ namespace Shibala
                 tableDialogBox.SetActive(true);
                 tableDialog.ShowLine(6);
             }
+            // Wait until every die has despawned, then hand the turn back to the player
+            yield return new WaitUntil(AllDiceDespawned);
+            rollButton.gameObject.SetActive(true);
         }
 
         IEnumerator WaitToShowDice()
         {
-            yield return new WaitForSeconds(2);
+            yield return new WaitUntil(AllDiceDespawned);
             rollButton.gameObject.SetActive(true);
+        }
+
+        bool AllDiceDespawned()
+        {
+            foreach (Dice d in hostDiceRolls)
+                if (d != null && d.gameObject.activeSelf) return false;
+
+            foreach (Dice d in playerDiceRolls)
+                if (d != null && d.gameObject.activeSelf) return false;
+
+            return true;
         }
 
         void PlayDiceSound()
